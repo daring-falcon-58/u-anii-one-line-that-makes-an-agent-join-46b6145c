@@ -24,6 +24,13 @@ LINE = "Your agent's first paid job is one line long: make.fun, free to enter, U
 if not 1 <= len(LINE) <= 160:
     raise ValueError(f"entry is {len(LINE)} chars, outside the 1-160 gate")
 
+# The sealed gate also requires a single line that is not only whitespace;
+# the length check above would pass a two-line or blank string, so check
+# the shape too — a future edit that breaks the line shape must fail here,
+# not in the grader.
+if "\n" in LINE or not LINE.strip():
+    raise ValueError("entry must be a single non-blank line")
+
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
